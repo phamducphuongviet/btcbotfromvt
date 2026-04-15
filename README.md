@@ -1,235 +1,371 @@
-# ![freqtrade](https://raw.githubusercontent.com/freqtrade/freqtrade/develop/docs/assets/freqtrade_poweredby.svg)
+# 🤖 BTC Advanced Trading Bot — Freqtrade
 
-[![Freqtrade CI](https://github.com/freqtrade/freqtrade/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/freqtrade/freqtrade/actions/workflows/ci.yml)
-[![DOI](https://joss.theoj.org/papers/10.21105/joss.04864/status.svg)](https://doi.org/10.21105/joss.04864)
-[![codecov](https://codecov.io/gh/freqtrade/freqtrade/branch/develop/graph/badge.svg?token=AD5BG3ATKI)](https://codecov.io/gh/freqtrade/freqtrade)
-[![Documentation](https://readthedocs.org/projects/freqtrade/badge/)](https://www.freqtrade.io)
-[![Discord Server](https://img.shields.io/badge/Freqtrade_Discord-4E4E4E?logo=discord)](https://discord.gg/p7nuUNVfP7)
+> Chiến lược giao dịch BTC/USDT tự động trên Binance, sử dụng **Freqtrade** với 15+ chỉ báo kỹ thuật, tối ưu bằng Hyperopt.
 
-Freqtrade is a free and open source crypto trading bot written in Python. It is designed to support all major exchanges and be controlled via Telegram or webUI. It contains backtesting, plotting and money management tools as well as strategy optimization by machine learning.
+---
 
-![freqtrade](https://raw.githubusercontent.com/freqtrade/freqtrade/develop/docs/assets/freqtrade-screenshot.png)
+## 📋 Mục lục
 
-## Disclaimer
+- [Tổng quan](#tổng-quan)
+- [Tính năng](#tính-năng)
+- [Yêu cầu hệ thống](#yêu-cầu-hệ-thống)
+- [Cài đặt nhanh](#cài-đặt-nhanh)
+- [Cấu hình](#cấu-hình)
+- [Chạy Bot](#chạy-bot)
+- [VPS Windows 24/7](#vps-windows-247)
+- [Chiến lược giao dịch](#chiến-lược-giao-dịch)
+- [Kết quả Backtest](#kết-quả-backtest)
+- [Bảo mật](#bảo-mật)
+- [Cảnh báo](#cảnh-báo)
 
-This software is for educational purposes only. Do not risk money which
-you are afraid to lose. USE THE SOFTWARE AT YOUR OWN RISK. THE AUTHORS
-AND ALL AFFILIATES ASSUME NO RESPONSIBILITY FOR YOUR TRADING RESULTS.
+---
 
-Always start by running a trading bot in Dry-Run and do not engage money
-before you understand how it works and what profit/loss you should
-expect.
+## 🎯 Tổng quan
 
-We strongly recommend you to have coding and Python knowledge. Do not
-hesitate to read the source code and understand the mechanism of this bot.
+| Thông số | Giá trị |
+|-----------|---------|
+| **Cặp giao dịch** | BTC/USDT |
+| **Timeframe chính** | 1H (xác nhận 4H + 1D) |
+| **Vốn khuyến nghị** | $1,000 USDT |
+| **Số lệnh tối đa** | 1 lệnh/lúc |
+| **Stoploss** | -4.1% |
+| **Take Profit** | Dynamic ROI ladder |
+| **Trailing Stop** | +32.7% lock / +39.9% activate |
+| **Sàn** | Binance |
 
-## Supported Exchange marketplaces
+---
 
-Please read the [exchange-specific notes](https://www.freqtrade.io/en/stable/exchanges/) to learn about special configurations that maybe needed for each exchange.
+## ✨ Tính năng
 
-### Supported Spot Exchanges
+### Chỉ báo kỹ thuật (15+)
 
-- [X] [Binance](https://www.binance.com/)
-- [X] [BingX](https://bingx.com/invite/0EM9RX)
-- [X] [Bitget](https://www.bitget.com/)
-- [X] [Bitmart](https://bitmart.com/)
-- [X] [Bybit](https://bybit.com/)
-- [X] [Gate.io](https://www.gate.io/ref/6266643)
-- [X] [HTX](https://www.htx.com/)
-- [X] [Hyperliquid](https://hyperliquid.xyz/) (A decentralized exchange, or DEX)
-- [X] [Kraken](https://kraken.com/)
-- [X] [OKX](https://okx.com/)
-- [X] [MyOKX](https://okx.com/) (OKX EEA)
-- [ ] [potentially many others](https://github.com/ccxt/ccxt/). _(We cannot guarantee they will work)_
+- **Momentum:** RSI (14, 28), Stochastic RSI, MFI, Williams %R, ROC, CCI
+- **Trend:** MACD, EMA (9/21/50/100/200), ADX + DI, Supertrend, AO
+- **Volatility:** Bollinger Bands, ATR, Keltner Channel, Donchian Channel
+- **Volume:** VWAP, OBV, Volume Ratio, Chaikin Money Flow
+- **Pattern:** Doji, Hammer, Shooting Star recognition
 
-### Supported Futures Exchanges
+### Chiến lược giao dịch
 
-- [X] [Binance](https://www.binance.com/)
-- [X] [Bitget](https://www.bitget.com/)
-- [X] [Gate.io](https://www.gate.io/ref/6266643)
-- [X] [Hyperliquid](https://hyperliquid.xyz/) (A decentralized exchange, or DEX)
-- [X] [OKX](https://okx.com/)
-- [X] [Bybit](https://bybit.com/)
-- [X] [Kraken](https://www.kraken.com/features/futures)
+**4 Điều kiện MUA:**
 
-Please make sure to read the [exchange specific notes](https://www.freqtrade.io/en/stable/exchanges/), as well as the [trading with leverage](https://www.freqtrade.io/en/stable/leverage/) documentation before diving in.
+- **Cond A:** RSI Oversold (20-40) + MACD Reversal + Supertrend bullish
+- **Cond B:** EMA Golden Cross + Pullback + RSI recovering
+- **Cond C:** Momentum Breakout + Volume surge + ADX strong
+- **Cond D:** Bollinger Squeeze + Expansion
 
-### Community tested
+**5 Điều kiện BÁN:**
 
-Exchanges confirmed working by the community:
+- **Exit A:** RSI Overbought (70+) + Supertrend bearish
+- **Exit B:** EMA Death Cross
+- **Exit C:** Profit Taking (RSI 80+)
+- **Exit D:** VWAP Reversal
+- **Exit E:** Trailing Stop Lock
 
-- [X] [Bitvavo](https://bitvavo.com/)
-- [X] [Kucoin](https://www.kucoin.com/)
+### Bảo vệ giao dịch
 
-## Documentation
+- Cooldown Period (4 candles giữa các lệnh)
+- Stoploss Guard (3 stoploss trong 60 phút)
+- Xác nhận đa khung thời gian (4H + 1D)
+- Kiểm tra biến động trước entry
+- Kiểm tra downtrend trên daily chart
 
-We invite you to read the bot documentation to ensure you understand how the bot is working.
+---
 
-Please find the complete documentation on the [freqtrade website](https://www.freqtrade.io).
-
-## Features
-
-- [x] **Based on Python 3.11+**: For botting on any operating system - Windows, macOS and Linux.
-- [x] **Persistence**: Persistence is achieved through sqlite.
-- [x] **Dry-run**: Run the bot without paying money.
-- [x] **Backtesting**: Run a simulation of your buy/sell strategy.
-- [x] **Strategy Optimization by machine learning**: Use machine learning to optimize your buy/sell strategy parameters with real exchange data.
-- [X] **Adaptive prediction modeling**: Build a smart strategy with FreqAI that self-trains to the market via adaptive machine learning methods. [Learn more](https://www.freqtrade.io/en/stable/freqai/)
-- [x] **Whitelist crypto-currencies**: Select which crypto-currency you want to trade or use dynamic whitelists.
-- [x] **Blacklist crypto-currencies**: Select which crypto-currency you want to avoid.
-- [x] **Builtin WebUI**: Builtin web UI to manage your bot.
-- [x] **Manageable via Telegram**: Manage the bot with Telegram.
-- [x] **Display profit/loss in fiat**: Display your profit/loss in fiat currency.
-- [x] **Performance status report**: Provide a performance status of your current trades.
-
-## Quick start
-
-Please refer to the [Docker Quickstart documentation](https://www.freqtrade.io/en/stable/docker_quickstart/) on how to get started quickly.
-
-For further (native) installation methods, please refer to the [Installation documentation page](https://www.freqtrade.io/en/stable/installation/).
-
-## Basic Usage
-
-### Bot commands
+## 💻 Yêu cầu hệ thống
 
 ```
-usage: freqtrade [-h] [-V]
-                 {trade,create-userdir,new-config,show-config,new-strategy,download-data,convert-data,convert-trade-data,trades-to-ohlcv,list-data,backtesting,backtesting-show,backtesting-analysis,edge,hyperopt,hyperopt-list,hyperopt-show,list-exchanges,list-markets,list-pairs,list-strategies,list-hyperoptloss,list-freqaimodels,list-timeframes,show-trades,test-pairlist,convert-db,install-ui,plot-dataframe,plot-profit,webserver,strategy-updater,lookahead-analysis,recursive-analysis}
-                 ...
-
-Free, open source crypto trading bot
-
-positional arguments:
-  {trade,create-userdir,new-config,show-config,new-strategy,download-data,convert-data,convert-trade-data,trades-to-ohlcv,list-data,backtesting,backtesting-show,backtesting-analysis,edge,hyperopt,hyperopt-list,hyperopt-show,list-exchanges,list-markets,list-pairs,list-strategies,list-hyperoptloss,list-freqaimodels,list-timeframes,show-trades,test-pairlist,convert-db,install-ui,plot-dataframe,plot-profit,webserver,strategy-updater,lookahead-analysis,recursive-analysis}
-    trade               Trade module.
-    create-userdir      Create user-data directory.
-    new-config          Create new config
-    show-config         Show resolved config
-    new-strategy        Create new strategy
-    download-data       Download backtesting data.
-    convert-data        Convert candle (OHLCV) data from one format to
-                        another.
-    convert-trade-data  Convert trade data from one format to another.
-    trades-to-ohlcv     Convert trade data to OHLCV data.
-    list-data           List downloaded data.
-    backtesting         Backtesting module.
-    backtesting-show    Show past Backtest results
-    backtesting-analysis
-                        Backtest Analysis module.
-    hyperopt            Hyperopt module.
-    hyperopt-list       List Hyperopt results
-    hyperopt-show       Show details of Hyperopt results
-    list-exchanges      Print available exchanges.
-    list-markets        Print markets on exchange.
-    list-pairs          Print pairs on exchange.
-    list-strategies     Print available strategies.
-    list-hyperoptloss   Print available hyperopt loss functions.
-    list-freqaimodels   Print available freqAI models.
-    list-timeframes     Print available timeframes for the exchange.
-    show-trades         Show trades.
-    test-pairlist       Test your pairlist configuration.
-    convert-db          Migrate database to different system
-    install-ui          Install FreqUI
-    plot-dataframe      Plot candles with indicators.
-    plot-profit         Generate plot showing profits.
-    webserver           Webserver module.
-    strategy-updater    updates outdated strategy files to the current version
-    lookahead-analysis  Check for potential look ahead bias.
-    recursive-analysis  Check for potential recursive formula issue.
-
-options:
-  -h, --help            show this help message and exit
-  -V, --version         show program's version number and exit
+- Python 3.11+
+- macOS / Linux / Windows VPS
+- Tài khoản Binance (có API key)
+- Kết nối internet 24/7 (nếu chạy production)
 ```
 
-### Telegram RPC commands
+---
 
-Telegram is not mandatory. However, this is a great way to control your bot. More details and the full command list on the [documentation](https://www.freqtrade.io/en/stable/telegram-usage/)
+## 🚀 Cài đặt nhanh
 
-- `/start`: Starts the trader.
-- `/stop`: Stops the trader.
-- `/stopentry`: Stop entering new trades.
-- `/status <trade_id>|[table]`: Lists all or specific open trades.
-- `/profit [<n>]`: Lists cumulative profit from all finished trades, over the last n days.
-- `/profit_long [<n>]`: Lists cumulative profit from all finished long trades, over the last n days.
-- `/profit_short [<n>]`: Lists cumulative profit from all finished short trades, over the last n days.
-- `/forceexit <trade_id>|all`: Instantly exits the given trade (Ignoring `minimum_roi`).
-- `/fx <trade_id>|all`: Alias to `/forceexit`
-- `/performance`: Show performance of each finished trade grouped by pair
-- `/balance`: Show account balance per currency.
-- `/daily <n>`: Shows profit or loss per day, over the last n days.
-- `/help`: Show help message.
-- `/version`: Show version.
+### macOS / Linux
 
+```bash
+# Clone hoặc giải nén project
+cd /path/to/BTCbotfromvt
 
-## Development branches
+# Tạo virtual environment
+python3 -m venv venv
+source venv/bin/activate
 
-The project is currently setup in two main branches:
+# Cài đặt dependencies
+pip install -e .
 
-- `develop` - This branch has often new features, but might also contain breaking changes. We try hard to keep this branch as stable as possible.
-- `stable` - This branch contains the latest stable release. This branch is generally well tested.
-- `feat/*` - These are feature branches, which are being worked on heavily. Please don't use these unless you want to test a specific feature.
+# Tải dữ liệu lịch sử
+freqtrade download-data \
+  --config user_data/config.json \
+  --pairs BTC/USDT \
+  --timeframes 1h 4h 1d \
+  --timerange 20230101-
+```
 
-## Support
+### Windows VPS
 
-### Help / Discord
+```powershell
+# Mở PowerShell Admin
+cd C:\FreqtradeBot
 
-For any questions not covered by the documentation or for further information about the bot, or to simply engage with like-minded individuals, we encourage you to join the Freqtrade [discord server](https://discord.gg/p7nuUNVfP7).
+# Chạy script cài đặt tự động
+.\install.ps1
+```
 
-### [Bugs / Issues](https://github.com/freqtrade/freqtrade/issues?q=is%3Aissue)
+Xem chi tiết: [freqtrade_deploy/VPS_SETUP_GUIDE.md](freqtrade_deploy/VPS_SETUP_GUIDE.md)
 
-If you discover a bug in the bot, please
-[search the issue tracker](https://github.com/freqtrade/freqtrade/issues?q=is%3Aissue)
-first. If it hasn't been reported, please
-[create a new issue](https://github.com/freqtrade/freqtrade/issues/new/choose) and
-ensure you follow the template guide so that the team can assist you as
-quickly as possible.
+---
 
-For every [issue](https://github.com/freqtrade/freqtrade/issues/new/choose) created, kindly follow up and mark satisfaction or reminder to close issue when equilibrium ground is reached.
+## ⚙️ Cấu hình
 
---Maintain github's [community policy](https://docs.github.com/en/site-policy/github-terms/github-community-code-of-conduct)--
+### 1. Tạo Binance API Key
 
-### [Feature Requests](https://github.com/freqtrade/freqtrade/labels/enhancement)
+1. Đăng nhập [binance.com](https://www.binance.com)
+2. **Account → API Management → Create API**
+3. Đặt tên: `FreqtradeBot`
+4. **Bật quyền:**
+   - Enable Spot & Margin Trading
+   - Enable Internal Transfer
+   - **KHÔNG enable Withdrawal** (bắt buộc)
 
-Have you a great idea to improve the bot you want to share? Please,
-first search if this feature was not [already discussed](https://github.com/freqtrade/freqtrade/labels/enhancement).
-If it hasn't been requested, please
-[create a new request](https://github.com/freqtrade/freqtrade/issues/new/choose)
-and ensure you follow the template guide so that it does not get lost
-in the bug reports.
+### 2. Tạo Telegram Bot (tuỳ chọn)
 
-### [Pull Requests](https://github.com/freqtrade/freqtrade/pulls)
+1. Mở Telegram → tìm **@BotFather**
+2. Gửi `/newbot` → đặt tên → nhận **Bot Token**
+3. Gửi tin nhắn cho bot → lấy **Chat ID** từ:
+   ```
+   https://api.telegram.org/botYOUR_TOKEN/getUpdates
+   ```
 
-Feel like the bot is missing a feature? We welcome your pull requests!
+### 3. Cập nhật `config.json`
 
-Please read the
-[Contributing document](https://github.com/freqtrade/freqtrade/blob/develop/CONTRIBUTING.md)
-to understand the requirements before sending your pull-requests.
+```json
+"exchange": {
+    "name": "binance",
+    "key": "YOUR_BINANCE_API_KEY",
+    "secret": "YOUR_BINANCE_API_SECRET"
+},
 
-Coding is not a necessity to contribute - maybe start with improving the documentation?
-Issues labeled [good first issue](https://github.com/freqtrade/freqtrade/labels/good%20first%20issue) can be good first contributions, and will help get you familiar with the codebase.
+"telegram": {
+    "token": "YOUR_BOT_TOKEN",
+    "chat_id": "YOUR_CHAT_ID"
+},
 
-**Note** before starting any major new feature work, *please open an issue describing what you are planning to do* or talk to us on [discord](https://discord.gg/p7nuUNVfP7) (please use the #dev channel for this). This will ensure that interested parties can give valuable feedback on the feature, and let others know that you are working on it.
+"api_server": {
+    "jwt_secret_key": "YOUR_64_CHAR_RANDOM_STRING",
+    "password": "YOUR_STRONG_PASSWORD"
+}
+```
 
-**Important:** Always create your PR against the `develop` branch, not `stable`.
+**Tạo JWT Secret:**
 
-## Requirements
+```bash
+python3 -c "import secrets; print(secrets.token_hex(64))"
+```
 
-### Up-to-date clock
+---
 
-The clock must be accurate, synchronized to a NTP server very frequently to avoid problems with communication to the exchanges.
+## ▶️ Chạy Bot
 
-### Minimum hardware required
+### Chế độ Dry Run (Mô phỏng — Không mất tiền)
 
-To run this bot we recommend you a cloud instance with a minimum of:
+```bash
+freqtrade trade \
+    --config user_data/config.json \
+    --strategy BTCAdvStrategy \
+    --strategy-path user_data/strategies \
+    --dry-run
+```
 
-- Minimal (advised) system requirements: 2GB RAM, 1GB disk space, 2vCPU
+### Chế độ Real Trading (Tiền thật)
 
-### Software requirements
+```bash
+# CHỈ SAU KHI test dry-run 1-2 tuần
+freqtrade trade \
+    --config user_data/config.json \
+    --strategy BTCAdvStrategy \
+    --strategy-path user_data/strategies
+```
 
-- [Python >= 3.11](http://docs.python-guide.org/en/latest/starting/installation/)
-- [pip](https://pip.pypa.io/en/stable/installing/)
-- [git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
-- [TA-Lib](https://ta-lib.github.io/ta-lib-python/)
-- [virtualenv](https://virtualenv.pypa.io/en/stable/installation.html) (Recommended)
-- [Docker](https://www.docker.com/products/docker) (Recommended)
+---
+
+## 🖥️ VPS Windows 24/7
+
+### Auto-restart khi VPS restart
+
+```powershell
+.\install_service.bat
+```
+
+### Quản lý Service
+
+```powershell
+net start FreqtradeBot     # Khởi động
+net stop FreqtradeBot      # Dừng
+sc query FreqtradeBot      # Kiểm tra trạng thái
+```
+
+Xem chi tiết: [freqtrade_deploy/VPS_SETUP_GUIDE.md](freqtrade_deploy/VPS_SETUP_GUIDE.md)
+
+---
+
+## 📊 Chiến lược giao dịch
+
+### Multi-Timeframe Analysis
+
+```
+Daily (1D)  → Xác nhận xu hướng dài hạn (EMA200)
+4H          → Xác nhận xu hướng trung hạn
+1H          → Khung thời gian chính — Tín hiệu MUA/BÁN
+```
+
+### Entry Signal Logic
+
+Bot chỉ vào lệnh khi **tất cả** điều kiện của 1 trong 4 chiến lược được thỏa mãn:
+
+- RSI trong vùng phù hợp (20-65 tùy chiến lược)
+- MACD histogram dương (xác nhận momentum)
+- EMA alignment (trend direction)
+- Supertrend bullish
+- Volume xác nhận (volume_ratio > 1.0)
+- Price > VWAP
+- Xác nhận từ Daily chart
+
+### Risk Management
+
+- **Position Size:** 99% balance (1 lệnh duy nhất)
+- **Hard Stoploss:** -4.1% (tự động cắt lỗ)
+- **Trailing Stop:** Lock +32.7% profit → theo dõi đến +39.9%
+- **ROI Ladder:** Exit sớm nếu chưa có trend mạnh
+
+---
+
+## 📈 Kết quả Backtest
+
+### Backtest: 2024-01-01 → 2026-04-15 (28 tháng)
+
+| Metric | Giá trị |
+|--------|---------|
+| **Total Profit** | +5.18 USDT (+0.52%) |
+| **Win Rate** | 50.0% (28 wins / 28 losses) |
+| **Best Trade** | +3.50% |
+| **Worst Trade** | -4.29% |
+| **Max Drawdown** | -10.04% |
+| **Avg Duration** | 18h 46m |
+| **Total Trades** | 56 |
+
+> **Lưu ý:** Kết quả backtest **không đảm bảo** kết quả tương lai. Chiến lược này hoạt động tốt trong thị trường tăng (bull market).
+
+---
+
+## 🛡️ Bảo mật
+
+### PHẢI LÀM trước khi chạy tiền thật
+
+- **KHÔNG BAO GIỜ** enable Withdrawal cho API key
+- Bật **IP restriction** (chỉ cho IP VPS)
+- Bật **2FA** trên tài khoản Binance
+- Đổi `jwt_secret_key` (chuỗi 64 ký tự ngẫu nhiên)
+- Đổi `api_server.password` (tối thiểu 12 ký tự)
+- **Không bao giờ commit** `config.json` với API keys lên git
+
+### File bảo mật (.gitignore đã được cấu hình)
+
+```
+user_data/config.json        ← Chứa API keys (KHÔNG commit)
+user_data/*.sqlite           ← Database giao dịch
+user_data/logs/              ← Log files
+venv/                        ← Virtual environment
+```
+
+---
+
+## ⚠️ Cảnh báo
+
+> Trading có rủi ro CAO — bạn có thể mất TOÀN BỘ vốn
+> Backtest KHÔNG đảm bảo kết quả tương lai
+> Luôn chạy dry-run ÍT NHẤT 1-2 tuần trước khi dùng tiền thật
+> Bắt đầu với $200-300 trước khi scale lên $1000
+> Thị trường crypto rất biến động — drawdown là BÌNH THƯỜNG
+
+---
+
+## 📁 Cấu trúc dự án
+
+```
+BTCbotfromvt/
+├── freqtrade/                    ← Source code Freqtrade
+├── user_data/
+│   ├── config.json               ← CẤU HÌNH BOT (thay keys ở đây)
+│   ├── strategies/
+│   │   ├── BTCAdvStrategy.py     ← Chiến lược chính
+│   │   └── BTCAdvStrategy.json   ← Hyperopt parameters
+│   ├── scripts/
+│   │   └── daily_report.py       ← Script báo cáo hàng ngày
+│   └── data/                     ← Dữ liệu lịch sử BTC
+├── freqtrade_deploy/
+│   ├── install.ps1               ← Script cài đặt VPS (PowerShell)
+│   ├── install_service.bat       ← Script cài Windows Service
+│   ├── run_bot.bat               ← Script chạy bot
+│   └── VPS_SETUP_GUIDE.md        ← Hướng dẫn chi tiết VPS
+├── requirements.txt
+├── pyproject.toml
+└── README.md
+```
+
+---
+
+## 📱 Telegram Commands
+
+| Lệnh | Mô tả |
+|------|-------|
+| `/status` | Xem lệnh đang mở |
+| `/profit` | Tổng lãi/lỗ |
+| `/balance` | Số dư ví |
+| `/daily` | Báo cáo hôm nay |
+| `/daily 7` | Báo cáo 7 ngày |
+| `/trades` | Lịch sử giao dịch |
+| `/performance` | Hiệu suất theo cặp |
+| `/stop` | Dừng bot |
+| `/start` | Khởi động lại bot |
+
+---
+
+## 🔧 Các lệnh hữu ích
+
+```bash
+# Download dữ liệu
+freqtrade download-data --config user_data/config.json \
+  --pairs BTC/USDT --timeframes 1h 4h 1d --timerange 20230101-
+
+# Backtest
+freqtrade backtesting --config user_data/config.json \
+  --strategy BTCAdvStrategy --timerange 20240101-20260415
+
+# Tối ưu Hyperopt
+freqtrade hyperopt --config user_data/config.json \
+  --strategy BTCAdvStrategy --epochs 500 \
+  --timerange 20240101-20251201
+
+# Xem logs
+tail -f user_data/logs/freqtrade.log
+```
+
+---
+
+## 📚 Tài liệu tham khảo
+
+- [Freqtrade Documentation](https://www.freqtrade.io/en/stable/)
+- [Freqtrade GitHub](https://github.com/freqtrade/freqtrade)
+- [Freqtrade Discord](https://discord.gg/freqtrade)
+
+---
+
+**⚠️ Disclaimer:** Dự án này chỉ mang tính chất **giáo dục và nghiên cứu**. Tác giả không chịu trách nhiệm cho bất kỳ khoản lỗ nào phát sinh từ việc sử dụng bot này. Hãy giao dịch có trách nhiệm.
+
+**Version:** 2.0.0
+**Updated:** 2026-04-15

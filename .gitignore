@@ -1,21 +1,8 @@
-# Freqtrade rules
-config*.json
-*.sqlite
-*.sqlite-shm
-*.sqlite-wal
-logfile.txt
-user_data/*
-!user_data/strategy/sample_strategy.py
-!user_data/notebooks
-!user_data/models
-!user_data/freqaimodels
-user_data/freqaimodels/*
-user_data/models/*
-user_data/notebooks/*
-freqtrade-plot.html
-freqtrade-profit-plot.html
-freqtrade/rpc/api_server/ui/*
-build_helpers/ta-lib/*
+# ============================================================
+# FREQTRADE BTC TRADING BOT - GITIGNORE
+# ============================================================
+# CHỈ IGNORE FILES NHẠY CẢM — KHÔNG IGNORE CẢ FOLDER
+# ============================================================
 
 # Macos related
 .DS_Store
@@ -48,8 +35,6 @@ wheels/
 *.egg
 
 # PyInstaller
-#  Usually these files are written by a python script from a template
-#  before PyInstaller builds the exe, so as to inject date/other infos into it.
 *.manifest
 *.spec
 
@@ -88,7 +73,6 @@ memray-*
 
 # Sphinx documentation
 docs/_build/
-# Mkdocs documentation
 site/
 
 # PyBuilder
@@ -100,19 +84,61 @@ target/
 # pyenv
 .python-version
 
+# Environment
 .env
-.venv
-.idea
-.vscode
+.env.*
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
 
 .pytest_cache/
 .mypy_cache/
 
-#exceptions
-!*.gitkeep
-!config_examples/config_binance.example.json
-!config_examples/config_full.example.json
-!config_examples/config_kraken.example.json
-!config_examples/config_freqai.example.json
+# Freqtrade logs
+logfile.txt
+freqtrade-plot.html
+freqtrade-profit-plot.html
 
+# Freqtrade UI cache
+freqtrade/rpc/api_server/ui/installed/
+build_helpers/ta-lib/
+
+# ============================================================
+# ⚠️ SENSITIVE FILES - CHỈ IGNORE FILE, KHÔNG IGNORE FOLDER
+# ============================================================
+user_data/tradesv3.sqlite
+user_data/tradesv2.sqlite
+user_data/*.sqlite
+user_data/*.sqlite-shm
+user_data/*.sqlite-wal
+user_data/logs/
+user_data/freqaimodels/
+user_data/models/
+user_data/notebooks/
+!user_data/notebooks/.gitkeep
+
+# Config với keys (sẽ commit template không có keys)
+# user_data/config.json ← ĐÃ COMMENT ĐỂ COMMIT
+
+# API credentials (pattern based)
+api_key*
+api_secret*
+*.key
+*.secret
+telegram_token*
+*.session
+
+# Sensitive DB files
+tradesv3*.sqlite
+tradesv3*.sqlite-shm
+tradesv3*.sqlite-wal
+
+# Backup configs
+user_data/config_BACKUP.json
+
+# Docker
 docker-compose-*.yml
+

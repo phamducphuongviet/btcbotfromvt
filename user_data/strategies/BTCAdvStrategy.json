@@ -1,0 +1,25 @@
+{
+  "strategy_name": "BTCAdvStrategy",
+  "params": {
+    "max_open_trades": {
+      "max_open_trades": 1
+    },
+    "roi": {
+      "0": 0.466,
+      "244": 0.071,
+      "563": 0.035,
+      "1393": 0
+    },
+    "stoploss": {
+      "stoploss": -0.041
+    },
+    "trailing": {
+      "trailing_stop": true,
+      "trailing_stop_positive": 0.327,
+      "trailing_stop_positive_offset": 0.399,
+      "trailing_only_offset_is_reached": true
+    }
+  },
+  "ft_stratparam_v": 1,
+  "export_time": "2026-04-15 09:17:19.329333+00:00"
+}
